@@ -1,5 +1,9 @@
+gvfs                    # Virtual filesystem for GNOME (trash, MTP, network mounts)
+gvfs-smb                # GVFS backend for SMB/CIFS network shares
 libappindicator
 mpv
 nautilus
 obsidian
+pinta
 signal-desktop
+smbclient
