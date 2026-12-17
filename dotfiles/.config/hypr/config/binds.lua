@@ -19,7 +19,6 @@ hl.bind(mainMod .. " + Q",           hl.dsp.window.close())
 hl.bind(mainMod .. " + ALT + Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D",           hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(mainMod .. " + F",           hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + J",           hl.dsp.layout("togglesplit"))
 
 -- Change focus
 hl.bind(mainMod .. " + Left",  hl.dsp.focus({ direction = "left" }))
@@ -31,8 +30,9 @@ hl.bind(mainMod .. " + Tab",   hl.dsp.exec_cmd(noctCall .. "window-switcher"))
 
 -- Move active window around workspaces & monitors
 hl.bind(mainMod .. " + SHIFT + Up",                   hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + SHIFT + Right",                hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + SHIFT + Left",                 hl.dsp.window.move({ direction = "l" }))
+-- Reorder with swapcol: a directional move would stack windows and split the screen
+hl.bind(mainMod .. " + SHIFT + Right",                hl.dsp.layout("swapcol r"), { description = "Move window right in the strip" })
+hl.bind(mainMod .. " + SHIFT + Left",                 hl.dsp.layout("swapcol l"), { description = "Move window left in the strip" })
 hl.bind(mainMod .. " + SHIFT + Down",                 hl.dsp.window.move({ direction = "d" }))
 hl.bind(mainMod .. " + SHIFT + ALT + " .. digitCode(1), hl.dsp.window.move({ monitor = MONITOR1 }), { description = "Move window to laptop monitor" })
 hl.bind(mainMod .. " + SHIFT + ALT + " .. digitCode(2), hl.dsp.window.move({ monitor = MONITOR2 }), { description = "Move window to Dell monitor" })

@@ -11,7 +11,9 @@ hl.config({
     -- },
 })
 
+-- Swipe between windows; hold SHIFT to swipe between workspaces
+hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
+hl.gesture({ fingers = 3, direction = "horizontal", mods = "SHIFT", action = "workspace" })
 hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
 hl.gesture({ fingers = 3, direction = "down",       action = "close" })
 hl.gesture({ fingers = 3, direction = "up",         action = "fullscreen" })
-hl.gesture({ fingers = 3, direction = "left",       action = "float" })

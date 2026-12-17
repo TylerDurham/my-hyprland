@@ -2,6 +2,9 @@
 
 hl.config({
 	general = {
+		-- One full-width window at a time, laid out on a horizontal strip.
+		-- Column width is set in misc.lua.
+		layout = "scrolling",
 		gaps_in = 10,
 		gaps_out = 10,
 		border_size = 2,
