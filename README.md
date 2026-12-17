@@ -43,8 +43,10 @@ and theming. The earlier Waybar / Rofi / SwayNC setup is gone.
   they work on any keyboard layout.
 - **Gaming workspace.** Steam and game windows go to a `gaming` workspace on the
   primary monitor, fullscreen and without decorations.
-- **Touchpad gestures.** Swipe between workspaces, and close, fullscreen or
-  float windows with gestures.
+- **One window at a time.** The scrolling layout gives each window the full
+  screen, side by side on a horizontal strip.
+- **Touchpad gestures.** Swipe between windows, hold `SHIFT` to swipe between
+  workspaces, and close or fullscreen windows with gestures.
 - **AirPods support.** [LibrePods](https://github.com/kavishdevar/librepods)
   runs as a user service, and Noctalia's bar shows an AirPods widget.
 - **Per-OS installer.** Modules with hooks install and remove packages and
@@ -85,6 +87,7 @@ cd my-hyprland
 | `60-thunderbolt.sh` | Install `bolt` and enable `bolt.service` so Thunderbolt devices can be authorized |
 | `70-tty-font.sh` | Set the console font to Terminus (`ter-132b`) and rebuild the initramfs so the LUKS prompt uses it |
 | `80-plymouth.sh` | Themed boot splash from [adi1090x/plymouth-themes](https://github.com/adi1090x/plymouth-themes), mkinitcpio hook, silent-boot kernel params |
+| `81-autologin.sh` | Autologin on tty1 via a `getty@tty1` drop-in; disables greetd (it conflicts with `getty@tty1`). `~/.zprofile` then starts Hyprland through UWSM |
 | `90-fingerprint.sh` | **Opt-in.** Enroll fingerprints and add `pam_fprintd` to sudo and polkit. Only runs when picked with `--select` |
 
 Modules run in filename order and are removed in reverse, so the numeric
@@ -100,6 +103,7 @@ the current state before changing anything.
 | `FINGERS` | fingerprint | Fingers to enroll, e.g. `"right-index-finger left-thumb"` |
 | `ENROLL_ONLY=1` | fingerprint | Re-enroll fingers without touching PAM |
 | `WIRE_LOGIN=1` | fingerprint | Also wire up the SDDM greeter |
+| `AUTOLOGIN_USER` | autologin | User to autologin on tty1 (default: `$USER`) |
 | `SCOPE=user` | flatpaks | Install flatpaks per-user instead of system-wide |
 | `NO_CONFIRM=1` | plymouth, thunderbolt, flatpaks | Skip pacman's (and flatpak's) confirmation prompts |
 
@@ -148,10 +152,9 @@ Logos, Gitea, GitHub, Claude.ai, LitCharts) using `hypr-install-webapp`:
 | `SUPER + F` | Fullscreen |
 | `SUPER + D` | Maximize |
 | `SUPER + ALT + Space` | Toggle floating |
-| `SUPER + J` | Toggle split |
 | `SUPER + ←↑→↓` | Move focus |
 | `ALT + Tab` | Cycle windows |
-| `SUPER + SHIFT + ←↑→↓` | Move window |
+| `SUPER + SHIFT + ←/→` | Reorder window in the strip |
 | `SUPER + LMB / RMB drag` | Move / resize window |
 | `SUPER + -` / `SUPER + +` | Zoom out / in |
 
@@ -186,10 +189,11 @@ Logos, Gitea, GitHub, Claude.ai, LitCharts) using `hypr-install-webapp`:
 
 | Gesture | Action |
 |---------|--------|
+| 3-finger swipe left/right | Previous / next window |
+| `SHIFT` + 3-finger swipe left/right | Switch workspace |
 | 4-finger swipe left/right | Switch workspace |
 | 3-finger swipe down | Close window |
 | 3-finger swipe up | Fullscreen |
-| 3-finger swipe left | Toggle floating |
 
 ---
 
@@ -205,6 +209,7 @@ Logos, Gitea, GitHub, Claude.ai, LitCharts) using `hypr-install-webapp`:
 │       └── *.sh                  # Modules (see table above)
 ├── media/                        # README images
 └── dotfiles/                     # Stowed into $HOME
+    ├── .zprofile                 # Starts Hyprland (UWSM) on tty1 login
     ├── .config/
     │   ├── hypr/
     │   │   ├── hyprland.lua      # Entry point; loads config/* and Noctalia colors
@@ -217,7 +222,7 @@ Logos, Gitea, GitHub, Claude.ai, LitCharts) using `hypr-install-webapp`:
     │   │       ├── decorations.lua   # Gaps, borders, rounding, blur, opacity
     │   │       ├── environment.lua   # hl.env (unused under UWSM)
     │   │       ├── inputs.lua        # Input + touchpad gestures
-    │   │       ├── misc.lua          # dwindle, VRR, swallow, xwayland
+    │   │       ├── misc.lua          # Scrolling layout, VRR, swallow, xwayland
     │   │       ├── monitors.lua      # Three-monitor layout
     │   │       ├── variables.lua     # Default apps, monitor names, workspace count
     │   │       ├── windowrules.lua   # Window + Noctalia layer rules
