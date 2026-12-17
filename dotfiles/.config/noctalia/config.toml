@@ -93,7 +93,6 @@ format = "{:%I:%M %p %A %m/%d/%y}"
 [widget.launcher]
 color = "primary"
 glyph = "menu-2"
-background_opacity = 0.8
 
 [widget.media]
 hide_when_no_media = true
