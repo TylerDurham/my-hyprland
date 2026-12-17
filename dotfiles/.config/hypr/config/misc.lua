@@ -6,6 +6,11 @@ hl.config({
         no_update_news = true,
         no_donation_nag = true,
     },
+    -- Full-width columns: one window on screen at a time
+    scrolling = {
+        column_width = 1.0,
+        fullscreen_on_one_column = true,
+    },
     misc = {
         col = {
             splash = CACHYLGREEN,
