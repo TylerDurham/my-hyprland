@@ -7,3 +7,4 @@ obsidian
 pinta
 signal-desktop
 smbclient
+wtype                   # Types text into Wayland windows (voxtype dictation output)

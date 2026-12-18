@@ -135,6 +135,16 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard")
 -- Notifications
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"))
 
+-- Voice dictation (voxtype). Its built-in hotkey needs the input group, so
+-- recording is driven from here instead.
+hl.bind(mainMod .. " + R",           hl.dsp.exec_cmd("voxtype record toggle"), { description = "Dictation: start/stop" })
+hl.bind(mainMod .. " + SHIFT + R",   hl.dsp.exec_cmd("voxtype record cancel"), { description = "Dictation: cancel" })
+hl.bind(mainMod .. " + CONTROL + R", hl.dsp.exec_cmd("voxtype paste-last"),    { description = "Dictation: paste last again" })
+-- Push-to-talk: hold to record, release to transcribe. A bare key, because a
+-- release bind can miss if a modifier is let go first.
+hl.bind("Insert", hl.dsp.exec_cmd("voxtype record start"), { description = "Dictation: push-to-talk (hold)" })
+hl.bind("Insert", hl.dsp.exec_cmd("voxtype record stop"),  { release = true })
+
 -------------------------------
 ---- WORKSPACES & MONITORS ----
 -------------------------------

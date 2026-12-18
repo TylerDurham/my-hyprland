@@ -3,3 +3,4 @@ dropbox                # Dropbox sync client (run as a user systemd service)
 dropbox-cli            # Command-line interface for Dropbox
 librepods
 spotify
+voxtype-bin            # Push-to-talk voice dictation (binds in hypr/config/binds.lua)

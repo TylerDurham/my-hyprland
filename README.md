@@ -49,6 +49,9 @@ and theming. The earlier Waybar / Rofi / SwayNC setup is gone.
   workspaces, and close or fullscreen windows with gestures.
 - **AirPods support.** [LibrePods](https://github.com/kavishdevar/librepods)
   runs as a user service, and Noctalia's bar shows an AirPods widget.
+- **Voice dictation.** [Voxtype](https://voxtype.io) runs as a user service and
+  types transcribed speech into the focused window. Hyprland keybinds drive it,
+  so it doesn't need the `input` group.
 - **Per-OS installer.** Modules with hooks install and remove packages and
   services, the Plymouth boot splash, Thunderbolt, fingerprint unlock, and the
   stowed dotfiles.
@@ -182,6 +185,10 @@ Logos, Gitea, GitHub, Claude.ai, LitCharts) using `hypr-install-webapp`:
 | `Print` | Screenshot region |
 | `SUPER + Print` | Screenshot full screen |
 | `SUPER + P` | Color picker (`hyprpicker`) |
+| `SUPER + R` | Start / stop dictation (voxtype) |
+| `SUPER + SHIFT + R` | Cancel dictation |
+| `SUPER + CTRL + R` | Paste the last dictation again |
+| `Insert` (hold) | Push-to-talk dictation |
 | Volume / mic / brightness keys | Handled by Noctalia (with OSD), work while locked |
 | Media keys | Play/pause, next, previous through Noctalia |
 
@@ -230,7 +237,8 @@ Logos, Gitea, GitHub, Claude.ai, LitCharts) using `hypr-install-webapp`:
     │   ├── noctalia/config.toml  # Bar, panels, session menu, theme templates
     │   ├── uwsm/env              # Session environment (cursor, Qt, Electron)
     │   ├── autostart/            # XDG autostart (1Password, Dropbox)
-    │   └── systemd/user/         # librepods.service
+    │   ├── voxtype/config.toml   # Dictation engine, model and output settings
+    │   └── systemd/user/         # librepods.service, voxtype.service
     └── .local/share/
         ├── applications/
         │   └── mimeapps.list     # Default handlers; ~/.config/mimeapps.list (untracked) overrides
