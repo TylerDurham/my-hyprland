@@ -230,11 +230,13 @@ Logos, Gitea, GitHub, Claude.ai, LitCharts) using `hypr-install-webapp`:
     │   ├── noctalia/config.toml  # Bar, panels, session menu, theme templates
     │   ├── uwsm/env              # Session environment (cursor, Qt, Electron)
     │   ├── autostart/            # XDG autostart (1Password, Dropbox)
-    │   ├── systemd/user/         # librepods.service
-    │   └── mimeapps.list
-    └── .local/share/my/
-        ├── bin/                  # dropbox-login, hypr-install-webapp, hypr-launch-webapp
-        └── themes/               # Legacy theme packs from the pre-Noctalia setup
+    │   └── systemd/user/         # librepods.service
+    └── .local/share/
+        ├── applications/
+        │   └── mimeapps.list     # Default handlers; ~/.config/mimeapps.list (untracked) overrides
+        └── my/
+            ├── bin/              # dropbox-login, hypr-install-webapp, hypr-launch-webapp
+            └── themes/           # Legacy theme packs from the pre-Noctalia setup
 ```
 
 ---
